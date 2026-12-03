@@ -49,7 +49,7 @@ An API key is required to use this API.  You can [request one on Flickr](http://
 
 ### Gradle
 
-    compile 'com.flickr4java:flickr4java:3.0.11'
+    implementation 'com.flickr4java:flickr4java:3.0.11'
 
 ### Maven
 
@@ -75,11 +75,3 @@ Run tests as follows.
     mvn -DsetupPropertiesPath=/path/to/your/setup.properties clean install
 
 Expect lots of failures and general flakiness as data has changed on Flickr and the tests or data need updating.
-
-### Dependency checker
-
-[OWASP dependency-check](https://github.com/jeremylong/DependencyCheck) is configured in the pom.xml.
-
-To run a dependency check
-
-    mvn -U clean verify -P dependency-check

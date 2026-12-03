@@ -1,6 +1,5 @@
 .idea
 target
-.gradle
 build/
 out/
 src/examples/resources/setup.properties

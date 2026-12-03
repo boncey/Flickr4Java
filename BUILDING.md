@@ -2,33 +2,30 @@
 
 ## Building
 
-Flickr4Java uses [Gradle](http://www.gradle.org).
-Run gradle tasks from the directory that contains the `build.gradle` file.
+Flickr4Java uses [Maven](https://maven.apache.org).
+Run Maven from the directory that contains the `pom.xml` file.
 
-The following tasks are available:
+The following commands are available:
 
-* Clean up:                        `gradle clean`
-* Compile (inc examples):          `gradle compileJava`
-* Compile & test:                  `gradle build`
-* Create docs:                     `gradle javadoc`
-* Create docs jar:                 `gradle javadocJar`
-* Create src jar:                  `gradle sourcesJar`
-* Generate Eclipse project files:  `gradle cleanEclipse eclipse`
-* Generate Idea project files:     `gradle cleanIdea idea`
-* Show dependencies (libs etc):    `gradle dependencies`
+* Clean up:                        `mvn clean`
+* Compile:                         `mvn compile`
+* Compile & test:                  `mvn test`
+* Build jar, sources & docs jars:  `mvn verify`
+* Create docs:                     `mvn javadoc:javadoc`
+* Show dependencies (libs etc):    `mvn dependency:tree`
 
 ## Testing
 
-To test:
+By default the tests run against captured responses (see the Testing section of `README.md`).
+
+To run the integration tests against the real Flickr API:
 
 1. Copy `src/test/resources/setup.properties.example` to `src/test/resources/setup.properties`
-2. Run `gradle compiletestjava -q` — compile all sources
-3. Run `gradle setuptests -q` — this will prompt for authorisation
-   and update the `setup.properties` file with the test user's details
-4. Run `gradle test` — can be run as `gradle -Dtest.single=NameOfTest test` to
+2. Run `mvn test-compile exec:java -Dexec.mainClass=com.flickr4java.flickr.test.util.Setup -Dexec.classpathScope=test`
+   — this will prompt for authorisation and update the `setup.properties` file with the test user's details
+3. Run `mvn -DsetupPropertiesPath=src/test/resources/setup.properties test` — can be run as
+   `mvn -DsetupPropertiesPath=src/test/resources/setup.properties -Dtest=NameOfTest test` to
    run only one test (because the full suite can take quite a while)
-
-(The `-q` above just hides some of the more verbose output; it can be left out.)
 
 Most of the tests are integration tests and require hitting the actual Flickr
 API service with DELETE permissions. The safest and easiest way to do this is to

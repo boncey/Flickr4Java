@@ -41,7 +41,7 @@
         <slf4j.version>2.0.5</slf4j.version>
         <scribe.version>8.3.3</scribe.version>
         <dependency.check.suppression.file>config/dependencyCheckSuppression.xml</dependency.check.suppression.file>
-        <dependency.check.version>8.2.1</dependency.check.version>
+        <dependency.check.version>13.0.0</dependency.check.version>
 
     </properties>
 
